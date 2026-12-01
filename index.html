@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoChallenge — Accueil | Défis écologiques du quotidien</title>
+  <meta name="description" content="EcoChallenge est une plateforme étudiante de sensibilisation écologique : relevez des défis du quotidien, gagnez des badges et testez vos connaissances.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/home.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+        <span>EcoChallenge</span>
+        <span class="brand-tag">Démo locale</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu de navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link is-active" href="index.html" aria-current="page">Accueil</a></li>
+          <li><a class="nav-link" href="defis.html">Défis</a></li>
+          <li>
+            <a class="nav-link" href="parcours.html">
+              <span>Mon parcours</span>
+              <span class="nav-badge-count" data-nav-parcours-count>0</span>
+            </a>
+          </li>
+          <li><a class="nav-link" href="classement.html">Classement</a></li>
+          <li><a class="nav-link" href="conseils-contact.html">Conseils</a></li>
+          <li><a class="nav-link" href="conseils-contact.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-kicker">Plateforme étudiante de sensibilisation écologique</span>
+          <h1 class="hero-title" id="hero-title">Transformez vos gestes quotidiens en défis durables</h1>
+          <p class="hero-lead">
+            Découvrez des actions concrètes sur l’énergie, l’eau, la mobilité, les déchets et la consommation,
+            suivez votre progression et débloquez des badges directement depuis votre navigateur.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="defis.html">Explorer les 18 défis</a>
+            <a class="btn btn-secondary" href="parcours.html">Suivre mon parcours</a>
+          </div>
+
+          <!-- Bannière rotative : Défi de la semaine -->
+          <div class="featured-carousel" id="featured-carousel" aria-live="polite">
+            <div class="carousel-top">
+              <span class="carousel-eyebrow">Défi à la une de la semaine</span>
+              <div class="carousel-controls">
+                <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Défi précédent">&lsaquo;</button>
+                <button type="button" class="carousel-btn" id="carousel-next" aria-label="Défi suivant">&rsaquo;</button>
+              </div>
+            </div>
+            <div class="modal-badges" id="carousel-badges"></div>
+            <h2 class="carousel-slide-title" id="carousel-title">Chargement...</h2>
+            <p class="carousel-slide-desc" id="carousel-desc"></p>
+            <div class="carousel-meta">
+              <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
+                <button type="button" class="btn btn-primary btn-sm" id="carousel-action-btn">Relever ce défi</button>
+                <a class="btn btn-secondary btn-sm" id="carousel-detail-link" href="defis.html">Voir les consignes</a>
+              </div>
+            </div>
+            <div class="carousel-dots" id="carousel-dots" aria-label="Sélection du défi mis en avant"></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/hero-eco.svg" alt="Illustration écologique montrant nature, éolienne et gestes durables" width="560" height="400">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="categories-title">Cinq domaines d’action au quotidien</h2>
+            <p>Sélectionnez une thématique pour filtrer immédiatement les défis adaptés à votre rythme.</p>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="defis.html">Tout le catalogue &rarr;</a>
+        </div>
+
+        <div class="categories-grid" id="categories-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="stats-title" style="background:var(--bg-subtle);border-block:1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="stats-title">Statistiques globales simulées</h2>
+            <p>Indicateurs fictifs affichés à des fins pédagogiques et de démonstration.</p>
+          </div>
+          <span class="pill pill-sim">Simulation locale — données fictives</span>
+        </div>
+
+        <div class="sim-notice" role="note">
+          <span>
+            <strong>Information transparence :</strong> EcoChallenge fonctionne entièrement dans votre navigateur
+            (sans serveur ni base de données distante). Les compteurs ci-dessous sont des <strong>simulations fictives</strong>,
+            tandis que votre progression personnelle est sauvegardée localement via <code>LocalStorage</code>.
+          </span>
+        </div>
+
+        <div class="stats-grid" id="global-stats-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="how-title">Comment participer en 3 étapes ?</h2>
+            <p>Un parcours simple, ludique et sans inscription requise.</p>
+          </div>
+        </div>
+
+        <div class="steps-grid">
+          <article class="card step-card">
+            <div class="step-number">1</div>
+            <h3>Choisissez un défi</h3>
+            <p style="margin:0;color:var(--text-muted);">Filtrez le catalogue par catégorie, difficulté ou durée puis cliquez sur « Relever le défi ».</p>
+          </article>
+          <article class="card step-card">
+            <div class="step-number">2</div>
+            <h3>Validez votre avancée</h3>
+            <p style="margin:0;color:var(--text-muted);">Suivez vos actions dans « Mon parcours », cumulez des points fictifs et débloquez vos badges.</p>
+          </article>
+          <article class="card step-card">
+            <div class="step-number">3</div>
+            <h3>Progressez et testez-vous</h3>
+            <p style="margin:0;color:var(--text-muted);">Observez votre rang dans le classement simulé et répondez au quiz de sensibilisation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.svg" alt="" width="28" height="28">
+            <span>EcoChallenge</span>
+          </div>
+          <p style="margin:0;max-width:44ch;font-size:0.9rem;color:#cbe3d2;">
+            Plateforme fictive de sensibilisation écologique réalisée en HTML5, CSS3 et JavaScript avec persistance locale par <code>LocalStorage</code>.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="defis.html">Catalogue des défis</a></li>
+            <li><a href="parcours.html">Mon parcours</a></li>
+            <li><a href="classement.html">Classement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Ressources</h3>
+          <ul class="footer-links">
+            <li><a href="conseils-contact.html">Fiches conseils</a></li>
+            <li><a href="conseils-contact.html#quiz-section">Quiz écologique</a></li>
+            <li><a href="conseils-contact.html#contact">Contact (simulation)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Projet Web Frontend — Polytechnique Sousse (2026–2027)</span>
+        <span>Données simulées localement · Aucun serveur ni paiement réel</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

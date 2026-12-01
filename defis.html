@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoChallenge — Catalogue des défis écologiques</title>
+  <meta name="description" content="Explorez les 18 défis écologiques fictifs d'EcoChallenge : recherche par mot-clé, filtres par catégorie et difficulté, tri par points ou durée.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/defis.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+        <span>EcoChallenge</span>
+        <span class="brand-tag">Démo locale</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu de navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Accueil</a></li>
+          <li><a class="nav-link is-active" href="defis.html" aria-current="page">Défis</a></li>
+          <li>
+            <a class="nav-link" href="parcours.html">
+              <span>Mon parcours</span>
+              <span class="nav-badge-count" data-nav-parcours-count>0</span>
+            </a>
+          </li>
+          <li><a class="nav-link" href="classement.html">Classement</a></li>
+          <li><a class="nav-link" href="conseils-contact.html">Conseils</a></li>
+          <li><a class="nav-link" href="conseils-contact.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container">
+        <h1>Catalogue des défis écologiques</h1>
+        <p>Filtrez par thématique ou niveau de difficulté, consultez les consignes détaillées et ajoutez des actions concrètes à votre parcours.</p>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Filtres et catalogue des défis">
+      <div class="filters-panel">
+        <div class="filters-grid">
+          <div class="form-group">
+            <label class="form-label" for="filter-search">Recherche par mot-clé</label>
+            <input class="form-control" type="search" id="filter-search" placeholder="Ex. douche, vélo, plastique, tri...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="filter-categorie">Catégorie</label>
+            <select class="form-control" id="filter-categorie">
+              <option value="all">Toutes les catégories</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="filter-difficulte">Difficulté</label>
+            <select class="form-control" id="filter-difficulte">
+              <option value="all">Toutes</option>
+              <option value="Facile">Facile</option>
+              <option value="Moyen">Moyen</option>
+              <option value="Avancé">Avancé</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="filter-sort">Trier par</label>
+            <select class="form-control" id="filter-sort">
+              <option value="default">Ordre du catalogue</option>
+              <option value="points-desc">Points (décroissant)</option>
+              <option value="points-asc">Points (croissant)</option>
+              <option value="duree-asc">Durée estimée (la plus courte)</option>
+              <option value="duree-desc">Durée estimée (la plus longue)</option>
+            </select>
+          </div>
+
+          <button type="button" class="btn btn-secondary" id="reset-filters">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div class="catalog-toolbar">
+        <p class="results-counter" id="results-counter" aria-live="polite"></p>
+        <a class="btn btn-secondary btn-sm" href="parcours.html">Voir mes défis enregistrés &rarr;</a>
+      </div>
+
+      <div class="challenges-grid" id="challenges-grid"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <h2>Aucun défi ne correspond à votre recherche</h2>
+        <p style="color:var(--text-muted);margin-bottom:1.15rem;">Essayez d’élargir les filtres ou de réinitialiser la sélection.</p>
+        <button type="button" class="btn btn-primary" id="empty-reset-btn">Afficher tous les défis</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modale de détails d'un défi -->
+  <div class="modal-backdrop" id="defi-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Fermer la fenêtre">&times;</button>
+      <div class="modal-badges" id="modal-badges"></div>
+      <h2 id="modal-title"></h2>
+      <p id="modal-resume" style="color:var(--text-muted);"></p>
+      <h3 style="font-size:1rem;margin-bottom:0.4rem;">Consignes pour réussir le défi</h3>
+      <ol class="modal-steps" id="modal-steps"></ol>
+      <div class="modal-impact">
+        <strong>Impact estimé (simulation) :</strong> <span id="modal-impact"></span>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem;">
+        <button type="button" class="btn btn-primary" id="modal-start-btn">Relever le défi</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.svg" alt="" width="28" height="28">
+            <span>EcoChallenge</span>
+          </div>
+          <p style="margin:0;max-width:44ch;font-size:0.9rem;color:#cbe3d2;">
+            Plateforme fictive de sensibilisation écologique réalisée en HTML5, CSS3 et JavaScript avec persistance locale par <code>LocalStorage</code>.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="defis.html">Catalogue des défis</a></li>
+            <li><a href="parcours.html">Mon parcours</a></li>
+            <li><a href="classement.html">Classement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Ressources</h3>
+          <ul class="footer-links">
+            <li><a href="conseils-contact.html">Fiches conseils</a></li>
+            <li><a href="conseils-contact.html#quiz-section">Quiz écologique</a></li>
+            <li><a href="conseils-contact.html#contact">Contact (simulation)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Projet Web Frontend — Polytechnique Sousse (2026–2027)</span>
+        <span>Données simulées localement · Aucun serveur ni paiement réel</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

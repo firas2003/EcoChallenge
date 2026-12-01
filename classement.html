@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoChallenge — Classement des participants</title>
+  <meta name="description" content="Consultez le podium et le classement simulé des participants EcoChallenge avec mise en évidence de votre profil local.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/classement.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+        <span>EcoChallenge</span>
+        <span class="brand-tag">Démo locale</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu de navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Accueil</a></li>
+          <li><a class="nav-link" href="defis.html">Défis</a></li>
+          <li>
+            <a class="nav-link" href="parcours.html">
+              <span>Mon parcours</span>
+              <span class="nav-badge-count" data-nav-parcours-count>0</span>
+            </a>
+          </li>
+          <li><a class="nav-link is-active" href="classement.html" aria-current="page">Classement</a></li>
+          <li><a class="nav-link" href="conseils-contact.html">Conseils</a></li>
+          <li><a class="nav-link" href="conseils-contact.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container">
+        <h1>Classement de la communauté</h1>
+        <p>Comparez votre progression locale avec des profils fictifs simulés et suivez votre ascension vers le podium.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="sim-notice" role="note" style="margin-bottom:1.5rem;">
+        <span>
+          <strong>Classement simulé :</strong> Les autres participants et leurs scores sont des données fictives de démonstration.
+          Vos points sont recalculés automatiquement depuis vos défis terminés dans <a href="parcours.html">Mon parcours</a>.
+        </span>
+      </div>
+
+      <!-- Personnalisation du pseudo local -->
+      <section class="card profile-bar" aria-label="Votre profil local">
+        <div>
+          <h2 style="font-size:1.1rem;margin-bottom:0.25rem;">Votre profil local</h2>
+          <p id="user-rank-summary" style="margin:0;color:var(--text-muted);font-size:0.94rem;"></p>
+        </div>
+
+        <form class="profile-form" id="profile-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="profile-name-input">Pseudo affiché (local)</label>
+            <div class="profile-input-row">
+              <input class="form-control" type="text" id="profile-name-input" maxlength="30" required placeholder="Votre nom ou pseudo">
+              <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </div>
+            <span class="field-error" id="profile-name-error" role="alert"></span>
+          </div>
+        </form>
+      </section>
+
+      <!-- Podium Top 3 -->
+      <section aria-labelledby="podium-title">
+        <div class="section-header">
+          <div>
+            <h2 id="podium-title">Podium des trois premiers</h2>
+            <p>Classement trié par ordre décroissant de points.</p>
+          </div>
+        </div>
+        <div class="podium-grid" id="podium-grid"></div>
+      </section>
+
+      <!-- Tableau complet -->
+      <section aria-labelledby="table-title">
+        <div class="section-header">
+          <div>
+            <h2 id="table-title">Tableau général des participants</h2>
+            <p>Votre ligne est mise en évidence en vert pour vous repérer immédiatement.</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th scope="col">Rang</th>
+                <th scope="col">Participant</th>
+                <th scope="col">Filière / Statut</th>
+                <th scope="col">Défis terminés</th>
+                <th scope="col">Points</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.svg" alt="" width="28" height="28">
+            <span>EcoChallenge</span>
+          </div>
+          <p style="margin:0;max-width:44ch;font-size:0.9rem;color:#cbe3d2;">
+            Plateforme fictive de sensibilisation écologique réalisée en HTML5, CSS3 et JavaScript avec persistance locale par <code>LocalStorage</code>.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="defis.html">Catalogue des défis</a></li>
+            <li><a href="parcours.html">Mon parcours</a></li>
+            <li><a href="classement.html">Classement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Ressources</h3>
+          <ul class="footer-links">
+            <li><a href="conseils-contact.html">Fiches conseils</a></li>
+            <li><a href="conseils-contact.html#quiz-section">Quiz écologique</a></li>
+            <li><a href="conseils-contact.html#contact">Contact (simulation)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Projet Web Frontend — Polytechnique Sousse (2026–2027)</span>
+        <span>Données simulées localement · Aucun serveur ni paiement réel</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

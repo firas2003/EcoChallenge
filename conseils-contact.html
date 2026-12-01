@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoChallenge — Conseils pratiques, Quiz et Contact</title>
+  <meta name="description" content="Consultez des fiches conseils écologiques par catégorie, testez vos connaissances avec le quiz en 5 questions et utilisez le formulaire de contact local.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/conseils-contact.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+        <span>EcoChallenge</span>
+        <span class="brand-tag">Démo locale</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu de navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Accueil</a></li>
+          <li><a class="nav-link" href="defis.html">Défis</a></li>
+          <li>
+            <a class="nav-link" href="parcours.html">
+              <span>Mon parcours</span>
+              <span class="nav-badge-count" data-nav-parcours-count>0</span>
+            </a>
+          </li>
+          <li><a class="nav-link" href="classement.html">Classement</a></li>
+          <li><a class="nav-link is-active" href="conseils-contact.html" aria-current="page">Conseils</a></li>
+          <li><a class="nav-link" href="conseils-contact.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container">
+        <h1>Conseils pratiques, Quiz et Contact</h1>
+        <p>Des fiches synthétiques pour agir au quotidien, un quiz de sensibilisation corrigé et un espace de contact simulé localement.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- 1. Fiches conseils -->
+      <section aria-labelledby="tips-title" style="margin-bottom:3rem;">
+        <div class="section-header">
+          <div>
+            <h2 id="tips-title">Fiches conseils par catégorie</h2>
+            <p>Filtrez nos guides rapides selon le domaine que vous souhaitez améliorer.</p>
+          </div>
+        </div>
+
+        <div class="tips-filter-bar" id="tips-filter-bar" role="group" aria-label="Filtrer les conseils par catégorie"></div>
+        <div class="tips-grid" id="tips-grid"></div>
+      </section>
+
+      <!-- 2. Quiz de sensibilisation -->
+      <section id="quiz-section" aria-labelledby="quiz-title" style="margin-bottom:3rem;">
+        <div class="section-header">
+          <div>
+            <h2 id="quiz-title">Quiz de sensibilisation (5 questions)</h2>
+            <p>Testez vos connaissances écologiques et obtenez votre score commenté immédiatement.</p>
+          </div>
+        </div>
+
+        <div class="card quiz-box">
+          <div class="sim-notice" id="quiz-previous-score" hidden style="margin-bottom:1.15rem;"></div>
+
+          <form id="quiz-form" novalidate>
+            <div id="quiz-questions"></div>
+
+            <div class="form-feedback is-error" id="quiz-error" role="alert" hidden></div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;">
+              <button type="submit" class="btn btn-primary" id="quiz-submit-btn">Valider mes réponses</button>
+            </div>
+          </form>
+
+          <div class="quiz-score-banner" id="quiz-score-banner" hidden aria-live="polite">
+            <div>
+              <h3 id="quiz-score-title" style="margin-bottom:0.2rem;"></h3>
+              <p id="quiz-score-comment" style="margin:0;color:var(--text-main);"></p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="quiz-retry-btn">Recommencer le quiz</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Contact (simulation locale) -->
+      <section id="contact" aria-labelledby="contact-title">
+        <div class="section-header">
+          <div>
+            <h2 id="contact-title">Nous contacter</h2>
+            <p>Proposez un nouveau défi écologique ou posez une question sur la plateforme.</p>
+          </div>
+          <span class="pill pill-sim">Formulaire simulé sans serveur</span>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="card contact-info-card">
+            <h3>Informations fictives de démonstration</h3>
+            <p style="color:var(--text-muted);font-size:0.94rem;">
+              Ce projet fonctionne exclusivement côté client. Aucun e-mail n’est transmis vers un serveur externe lors de la validation du formulaire.
+            </p>
+            <ul class="contact-list">
+              <li>
+                <strong>Club ÉcoCampus (fictif)</strong><br>
+                <span style="color:var(--text-muted);font-size:0.92rem;">Campus Universitaire de Sousse</span>
+              </li>
+              <li>
+                <strong>Adresse e-mail fictive</strong><br>
+                <span style="color:var(--text-muted);font-size:0.92rem;">contact-demo@ecochallenge.local</span>
+              </li>
+              <li>
+                <strong>Horaires simulés</strong><br>
+                <span style="color:var(--text-muted);font-size:0.92rem;">Lundi – Vendredi, 09h00 – 17h00</span>
+              </li>
+            </ul>
+
+            <div id="saved-messages-box" hidden style="margin-top:1.25rem;">
+              <h4 style="font-size:0.95rem;margin-bottom:0.4rem;">Messages enregistrés localement</h4>
+              <ul id="saved-messages-list"></ul>
+            </div>
+          </aside>
+
+          <div class="card contact-form-card">
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="contact-nom">Nom complet *</label>
+                <input class="form-control" type="text" id="contact-nom" name="nom" required placeholder="Ex. Amira Ben Ali" autocomplete="name">
+                <span class="field-error" id="error-nom" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-email">Adresse e-mail *</label>
+                <input class="form-control" type="email" id="contact-email" name="email" required placeholder="Ex. amira@exemple.tn" autocomplete="email">
+                <span class="field-error" id="error-email" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-sujet">Sujet *</label>
+                <input class="form-control" type="text" id="contact-sujet" name="sujet" required placeholder="Ex. Suggestion d'un défi mobilité">
+                <span class="field-error" id="error-sujet" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                  <label class="form-label" for="contact-message">Message *</label>
+                  <span id="contact-message-count" style="font-size:0.8rem;color:var(--text-muted);">0 / 1000 caractères</span>
+                </div>
+                <textarea class="form-control" id="contact-message" name="message" rows="5" maxlength="1000" required placeholder="Écrivez votre message (15 caractères minimum)..."></textarea>
+                <span class="field-error" id="error-message" role="alert"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Envoyer (simulation locale)</button>
+              <div class="form-feedback" id="contact-feedback" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.svg" alt="" width="28" height="28">
+            <span>EcoChallenge</span>
+          </div>
+          <p style="margin:0;max-width:44ch;font-size:0.9rem;color:#cbe3d2;">
+            Plateforme fictive de sensibilisation écologique réalisée en HTML5, CSS3 et JavaScript avec persistance locale par <code>LocalStorage</code>.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="defis.html">Catalogue des défis</a></li>
+            <li><a href="parcours.html">Mon parcours</a></li>
+            <li><a href="classement.html">Classement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Ressources</h3>
+          <ul class="footer-links">
+            <li><a href="conseils-contact.html">Fiches conseils</a></li>
+            <li><a href="conseils-contact.html#quiz-section">Quiz écologique</a></li>
+            <li><a href="conseils-contact.html#contact">Contact (simulation)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Projet Web Frontend — Polytechnique Sousse (2026–2027)</span>
+        <span>Données simulées localement · Aucun serveur ni paiement réel</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

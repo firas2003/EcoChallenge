@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoChallenge — Mon parcours et badges</title>
+  <meta name="description" content="Suivez vos défis écologiques en cours, terminés et abandonnés, cumulez des points et débloquez vos badges de récompense.">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/parcours.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="index.html">
+        <img class="brand-logo" src="assets/logo.svg" alt="" width="38" height="38">
+        <span>EcoChallenge</span>
+        <span class="brand-tag">Démo locale</span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu de navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="index.html">Accueil</a></li>
+          <li><a class="nav-link" href="defis.html">Défis</a></li>
+          <li>
+            <a class="nav-link is-active" href="parcours.html" aria-current="page">
+              <span>Mon parcours</span>
+              <span class="nav-badge-count" data-nav-parcours-count>0</span>
+            </a>
+          </li>
+          <li><a class="nav-link" href="classement.html">Classement</a></li>
+          <li><a class="nav-link" href="conseils-contact.html">Conseils</a></li>
+          <li><a class="nav-link" href="conseils-contact.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-intro">
+      <div class="container" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1rem;">
+        <div>
+          <h1>Mon parcours écologique</h1>
+          <p>Gérez vos défis enregistrés dans votre navigateur, validez vos réussites et débloquez vos badges automatiquement.</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="reset-demo-btn">Réinitialiser la démo</button>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Synthèse progression -->
+      <section class="progress-overview" aria-label="Synthèse des points et statuts">
+        <article class="card progress-card">
+          <div class="progress-header">
+            <div>
+              <h2 style="margin-bottom:0.15rem;">Score total acquis</h2>
+              <span style="font-size:0.88rem;color:var(--text-muted);">Système fictif sauvegardé en <code>LocalStorage</code></span>
+            </div>
+            <span class="points-big" id="total-points">0 pts</span>
+          </div>
+
+          <div class="progress-bar-track" id="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progression vers le palier maximal">
+            <div class="progress-bar-fill" id="progress-bar-fill"></div>
+          </div>
+
+          <p id="next-badge-hint" style="margin:0;font-size:0.9rem;color:var(--text-muted);"></p>
+        </article>
+
+        <div class="parcours-kpi-grid">
+          <article class="card kpi-box">
+            <strong id="kpi-encours">0</strong>
+            <span>En cours</span>
+          </article>
+          <article class="card kpi-box">
+            <strong id="kpi-termines">0</strong>
+            <span>Terminés</span>
+          </article>
+          <article class="card kpi-box">
+            <strong id="kpi-abandonnes">0</strong>
+            <span>Abandonnés</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Badges de récompense -->
+      <section aria-labelledby="badges-title">
+        <div class="section-header">
+          <div>
+            <h2 id="badges-title">Badges de récompense</h2>
+            <p>Chaque badge se débloque automatiquement dès que votre score atteint le seuil correspondant.</p>
+          </div>
+        </div>
+        <div class="badges-grid" id="badges-grid"></div>
+      </section>
+
+      <!-- Liste des défis suivis -->
+      <section aria-labelledby="tracked-title">
+        <div class="section-header">
+          <div>
+            <h2 id="tracked-title">Suivi de mes défis</h2>
+            <p>Cliquez sur « Terminer » pour valider un défi et cumuler ses points, ou « Abandonner » pour le mettre de côté.</p>
+          </div>
+          <a class="btn btn-primary btn-sm" href="defis.html">+ Ajouter un défi</a>
+        </div>
+
+        <div class="status-tabs" id="status-tabs" role="tablist" aria-label="Filtrer mes défis par statut">
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-status-tab="all">Tous</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-tab="en_cours">En cours</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-tab="termine">Terminés</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-status-tab="abandonne">Abandonnés</button>
+        </div>
+
+        <div class="parcours-list" id="parcours-list"></div>
+
+        <div class="empty-state" id="parcours-empty" hidden>
+          <h3>Aucun défi dans cette catégorie de suivi</h3>
+          <p style="color:var(--text-muted);margin-bottom:1rem;">Parcourez le catalogue pour sélectionner votre prochain défi écologique.</p>
+          <a class="btn btn-primary" href="defis.html">Explorer les défis</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modale de confirmation accessible -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" aria-hidden="true">
+    <div class="modal-dialog" style="max-width:460px;">
+      <h2 id="confirm-title" style="font-size:1.25rem;">Confirmer l’action</h2>
+      <p id="confirm-message" style="color:var(--text-muted);margin-bottom:1.35rem;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:0.75rem;">
+        <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">Annuler</button>
+        <button type="button" class="btn btn-primary" id="confirm-accept-btn">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <img src="assets/logo.svg" alt="" width="28" height="28">
+            <span>EcoChallenge</span>
+          </div>
+          <p style="margin:0;max-width:44ch;font-size:0.9rem;color:#cbe3d2;">
+            Plateforme fictive de sensibilisation écologique réalisée en HTML5, CSS3 et JavaScript avec persistance locale par <code>LocalStorage</code>.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="defis.html">Catalogue des défis</a></li>
+            <li><a href="parcours.html">Mon parcours</a></li>
+            <li><a href="classement.html">Classement</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Ressources</h3>
+          <ul class="footer-links">
+            <li><a href="conseils-contact.html">Fiches conseils</a></li>
+            <li><a href="conseils-contact.html#quiz-section">Quiz écologique</a></li>
+            <li><a href="conseils-contact.html#contact">Contact (simulation)</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Projet Web Frontend — Polytechnique Sousse (2026–2027)</span>
+        <span>Données simulées localement · Aucun serveur ni paiement réel</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
